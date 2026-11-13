@@ -5,9 +5,18 @@ import { PipeTransform, Pipe } from '@angular/core';
 })
 export class CompactNumberPipe implements PipeTransform {
   transform(value: number): string {
-    const divM = value / 1000000;
-    //const divK = value / 1000;
+    const numDigits = value.toString().length;
 
-    return divM.toFixed(2) + 'M';
+    let divM = 0;
+    if (numDigits > 5 && numDigits <= 10) {
+      divM = value / 1000000;
+      return divM.toFixed(2) + 'M';
+    } else if (numDigits < 4) {
+      divM = value / 1000;
+      return divM.toFixed(2) + 'K';
+    }
+
+    return value.toString();
+    //const divK = value / 1000;
   }
 }

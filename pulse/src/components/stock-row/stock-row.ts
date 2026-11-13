@@ -2,9 +2,10 @@ import { Component, input, output } from '@angular/core';
 import { Stock } from '../../models/stock';
 import { ChangePipe } from '../../pipes/change-pipe';
 import { CompactNumberPipe } from '../../pipes/compact-number-pipe';
+import { RelativeNumberPipe } from '../../pipes/relative-number';
 
 @Component({
-  imports: [ChangePipe, CompactNumberPipe],
+  imports: [ChangePipe, CompactNumberPipe, RelativeNumberPipe],
   selector: 'app-stock-row',
   styleUrl: './stock-row.scss',
   templateUrl: './stock-row.html',

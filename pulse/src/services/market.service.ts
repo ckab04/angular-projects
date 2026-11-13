@@ -4,7 +4,9 @@ import { Stock } from '../models/stock';
 @Service({})
 export class MarketService {
   generateStocks(n: number = 50): Stock[] {
-    const now = new Date();
+
+    let now = new Date();
+    now.setMinutes(now.getMinutes() - 1);
     const stocks: Stock[] = [
       {
         symbol: 'AAPL',

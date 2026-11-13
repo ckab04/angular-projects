@@ -1,8 +1,11 @@
 <section class="stock-list">
   <header class="stock-list__header">
     <h2 class="stock-list__title">Market</h2>
+    <div>
+      <label for="searchValue">Search: </label>
+      <input type="search" id="searchValue" (input)="onSearchInput($event)" />
+    </div>
 
-    <!-- TODO (signals): replace the values with your computed() signals -->
     <div class="stock-list__summary">
       <div class="summary-item">
         <span class="summary-item__label">Watching</span>
@@ -10,7 +13,7 @@
       </div>
       <div class="summary-item">
         <span class="summary-item__label">Watchlist value</span>
-        <span class="summary-item__value">{{watchListValues()}}</span>
+        <span class="summary-item__value">{{watchListValues() | currency: 'USD'}}</span>
       </div>
     </div>
   </header>
@@ -30,26 +33,16 @@
     </div>
 
     <div class="stock-table__body" role="rowgroup">
-      <!--
-        TODO (@for): this is ONE example row. Wrap it in @for with a proper track,
-        and replace the hard-coded values with bindings.
-
-        Classes to toggle:
-          - .stock-row--watched  on the row when the stock is in the watchlist
-          - .is-active           on the star button when watched (+ update aria-pressed)
-          - .change--up / .change--down on the change cell depending on price vs previousClose
-      -->
-      @for(stock of stocks; track stock.symbol){
+      @for (stock of stocks; track stock.symbol) {
         <app-stock-row
-          [stockInput] = "stock"
-          (stockToAdd) ="addToWatchList($event)"
-          [isStockPresent] = "isInWatchList(stock)"
-
+          [stockInput]="stock"
+          [isStockPresent]="isInWatchList(stock)"
+          [searchedTerm]="term()"
+          [now]="now()"
+          (watchToggled)="toggleWatch($event)"
         />
-      }
-      @empty{
-      <!-- TODO (@empty): show this when the list is empty -->
-      <div class="stock-table__empty">No stocks to display.</div>
+      } @empty {
+        <div class="stock-table__empty">No stocks to display.</div>
       }
 
     </div>

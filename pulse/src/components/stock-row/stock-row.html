@@ -1,23 +1,38 @@
- <div class="stock-row" [class.stock-row--watched]="isStockPresent()" role="row">
-   <span role="cell" class="cell cell--star" (click)="addOrRemoveStock(stockInput())">
+ <div class="stock-row" [class.stock-row--watched]="isStockPresent()" role="row" >
+   <span role="cell" class="cell cell--star">
      <button
        type="button"
        class="star"
        [class.is-active]="isStockPresent()"
-       [class.aria-pressed]="isStockPresent()"
-       aria-pressed="true"
-       aria-label="Toggle AAPL in watchlist">
+       [attr.aria-pressed]="isStockPresent()"
+       [attr.aria-label]="'Toggle ' + stockInput().symbol + ' in watchlist'"
+       (click)="toggleWatch()">
        ★
      </button>
    </span>
    <span role="cell" class="cell cell--symbol">{{stockInput().symbol}}</span>
-   <span role="cell" class="cell cell--name" title="Apple Inc.">{{stockInput().name}}</span>
+   <span role="cell" class="cell cell--name" [title]="stockInput().name">
+     @for (piece of stockInput().name | highlight: searchedTerm(); track $index) {
+       @if (piece.match) {
+         <mark>{{ piece.text }}</mark>
+       } @else {
+         <span>{{ piece.text }}</span>
+       }
+     }
+   </span>
    <span role="cell" class="cell cell--hide-sm">
      <span class="sector-tag">{{stockInput().sector}}</span>
    </span>
-   <span role="cell" class="cell cell--num">{{stockInput().price}}</span>
-   <span role="cell" class="cell cell--num change change--up">{{stockInput().price | change: stockInput().previousClose}}</span>
+   <span role="cell" class="cell cell--num">{{stockInput().price | currency: 'USD'}}</span>
+   <span
+     role="cell"
+     class="cell cell--num change"
+     [class.change--up]="isUp()"
+     [class.change--down]="isDown()">{{stockInput().price | change: stockInput().previousClose}}</span>
    <span role="cell" class="cell cell--num cell--hide-sm">{{stockInput().volume | compactNumber}}</span>
-   <span role="cell" class="cell cell--num cell--muted cell--hide-sm">{{stockInput().updatedAt | relativeTime}}</span>
+   <span
+     role="cell"
+     class="cell cell--num cell--muted cell--hide-sm"
+     [title]="stockInput().updatedAt | date: 'medium'">{{stockInput().updatedAt | relativeTime: now()}}</span>
 
 </div>

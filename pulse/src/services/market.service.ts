@@ -1,13 +1,22 @@
 import { Service } from '@angular/core';
 import { Stock } from '../models/stock';
 
+const SECTORS = [
+  'Technology',
+  'Financials',
+  'Health Care',
+  'Consumer Discretionary',
+  'Consumer Staples',
+  'Communication Services',
+  'Energy',
+];
+
 @Service({})
 export class MarketService {
   generateStocks(n: number = 50): Stock[] {
-
-    let now = new Date();
+    const now = new Date();
     now.setMinutes(now.getMinutes() - 1);
-    const stocks: Stock[] = [
+    const seeds: Stock[] = [
       {
         symbol: 'AAPL',
         name: 'Apple Inc.',
@@ -280,6 +289,28 @@ export class MarketService {
       },
     ];
 
-    return stocks;
+    if (n <= seeds.length) {
+      return seeds.slice(0, n);
+    }
+    // Real companies first, then fake ones so the list can grow to any size (Day 6: 10 000).
+    const extra = Array.from({ length: n - seeds.length }, (_, i) =>
+      this.syntheticStock(seeds.length + i + 1, now),
+    );
+    return [...seeds, ...extra];
+  }
+
+  private syntheticStock(id: number, updatedAt: Date): Stock {
+    const previousClose = Math.round((5 + Math.random() * 495) * 100) / 100;
+    // Start within ±3% of the previous close.
+    const price = Math.round(previousClose * (0.97 + Math.random() * 0.06) * 100) / 100;
+    return {
+      symbol: `SYN${String(id).padStart(5, '0')}`,
+      name: `Synthetic Company ${id}`,
+      sector: SECTORS[id % SECTORS.length],
+      price,
+      previousClose,
+      volume: Math.floor(100_000 + Math.random() * 50_000_000),
+      updatedAt,
+    };
   }
 }

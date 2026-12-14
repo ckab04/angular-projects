@@ -5,9 +5,18 @@ import { ChangePipe } from '../../pipes/change-pipe';
 import { CompactNumberPipe } from '../../pipes/compact-number-pipe';
 import { RelativeNumberPipe } from '../../pipes/relative-number';
 import { HighLightPipe } from '../../pipes/highlight.pipe';
+import { AppFlash } from '../../directives/appflash.directive';
 
 @Component({
-  imports: [CurrencyPipe, DatePipe, ChangePipe, CompactNumberPipe, RelativeNumberPipe, HighLightPipe],
+  imports: [
+    CurrencyPipe,
+    DatePipe,
+    ChangePipe,
+    CompactNumberPipe,
+    RelativeNumberPipe,
+    HighLightPipe,
+    AppFlash,
+  ],
   selector: 'app-stock-row',
   styleUrl: './stock-row.scss',
   templateUrl: './stock-row.html',

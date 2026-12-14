@@ -28,7 +28,9 @@
      role="cell"
      class="cell cell--num change"
      [class.change--up]="isUp()"
-     [class.change--down]="isDown()">{{stockInput().price | change: stockInput().previousClose}}</span>
+     [class.change--down]="isDown()"
+     [appFlash]="stockInput().price"
+   >{{stockInput().price | change: stockInput().previousClose}}</span>
    <span role="cell" class="cell cell--num cell--hide-sm">{{stockInput().volume | compactNumber}}</span>
    <span
      role="cell"
